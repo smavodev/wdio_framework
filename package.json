@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "wdio run ./wdio.conf.ts",
-    "report": "allure generate allure-results --clean && allure open"
+    "report": "allure generate allure-results --clean && allure open",
+    "test:auth-failure": "wdio run ./wdio.conf.ts --spec test/specs/saucedemo/auth.failure.test.ts",
+    "test:auth-success": "wdio run ./wdio.conf.ts --spec test/specs/saucedemo/auth.success.test.ts"
   },
   "keywords": [
     "wdio",
@@ -36,6 +38,8 @@
     "@wdio/mocha-framework": "^9.23.3",
     "@wdio/spec-reporter": "^9.23.3",
     "@wdio/visual-service": "^9.1.3",
+    "chalk": "^5.6.2",
+    "dotenv": "^17.2.3",
     "expect-webdriverio": "^5.6.4",
     "wdio-cucumberjs-json-reporter": "^6.0.1",
     "wdio-mochawesome-reporter": "^7.0.0",
