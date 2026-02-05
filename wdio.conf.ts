@@ -1,5 +1,5 @@
 import { Config } from './utils/config';
-import { Logger } from './utils/logger';
+import { Logger } from './utils/winston.logger';
 
 export const config: WebdriverIO.Config = {
     //
@@ -29,7 +29,7 @@ export const config: WebdriverIO.Config = {
     capabilities: [{
         browserName: Config.browser,
         'goog:chromeOptions': {
-            args: Config.headless ? ['--headless', '--disable-gpu'] : []
+            args: Config.headless ? ['--headless', '--disable-gpu'] : ['--start-maximized']
         }
     }],
 

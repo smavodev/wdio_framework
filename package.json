@@ -7,7 +7,8 @@
     "test": "wdio run ./wdio.conf.ts",
     "report": "allure generate allure-results --clean && allure open",
     "test:auth-failure": "wdio run ./wdio.conf.ts --spec test/specs/saucedemo/auth.failure.test.ts",
-    "test:auth-success": "wdio run ./wdio.conf.ts --spec test/specs/saucedemo/auth.success.test.ts"
+    "test:auth-success": "wdio run ./wdio.conf.ts --spec test/specs/saucedemo/auth.success.test.ts",
+    "test:winston": "wdio run ./wdio.conf.ts --spec test/specs/winston.logger.test.ts"
   },
   "keywords": [
     "wdio",
@@ -43,6 +44,8 @@
     "expect-webdriverio": "^5.6.4",
     "wdio-cucumberjs-json-reporter": "^6.0.1",
     "wdio-mochawesome-reporter": "^7.0.0",
-    "wdio-wait-for": "^3.1.1"
+    "wdio-wait-for": "^3.1.1",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0"
   }
 }

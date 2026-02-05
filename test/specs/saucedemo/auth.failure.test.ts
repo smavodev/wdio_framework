@@ -1,7 +1,7 @@
 import { expect } from '@wdio/globals';
 import LoginPage from '../../../POM/saucedemo/login.page';
 import { TestDataLoader } from '../../../test-data/test-data.loader';
-import { Logger } from '../../../utils/logger';
+import { Logger } from '../../../utils/winston.logger';
 
 describe('SauceDemo - Failed Authentication', () => {
     beforeEach(async () => {

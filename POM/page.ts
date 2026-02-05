@@ -1,6 +1,6 @@
 import { browser } from '@wdio/globals';
 import { Config } from '../utils/config';
-import { Logger } from '../utils/logger';
+import { Logger } from '../utils/winston.logger';
 import { WaitHelper } from '../utils/wait.helper';
 import { FrameworkError, PageLoadError } from '../utils/errors';
 

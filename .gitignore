@@ -5,3 +5,7 @@ allure-report
 
 test/specs/__snapshots__
 .env
+
+# Logs
+logs/
+*.log

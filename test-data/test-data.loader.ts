@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { Logger } from '../utils/logger';
+import { Logger } from '../utils/winston.logger';
 import { TestDataError } from '../utils/errors';
 import { User, UsersData, UserType } from '../types/test-data.types';
 

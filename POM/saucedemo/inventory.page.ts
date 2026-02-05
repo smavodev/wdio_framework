@@ -1,6 +1,6 @@
 import { $, $$ } from '@wdio/globals';
 import Page from '../page';
-import { Logger } from '../../utils/logger';
+import { Logger } from '../../utils/winston.logger';
 import { WaitHelper } from '../../utils/wait.helper';
 
 /**

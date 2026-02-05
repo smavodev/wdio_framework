@@ -1,6 +1,6 @@
 import { browser } from '@wdio/globals';
 import { Config } from './config';
-import { Logger } from './logger';
+import { Logger } from './winston.logger';
 
 /**
  * Wait helper utilities to replace hardcoded browser.pause()
