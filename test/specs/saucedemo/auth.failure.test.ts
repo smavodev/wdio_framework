@@ -25,6 +25,10 @@ describe('SauceDemo - Failed Authentication', () => {
         const errorMessage = await LoginPage.getErrorMessage();
         await expect(errorMessage).toContain(user.expectedError);
         Logger.assertion(`Verified error message: "${errorMessage}"`);
+
+        await browser.saveScreenshot('./screenshots/1_Verified_error_message.png')
+        await browser.pause(2000)
+
     });
 
     it('should show error for invalid credentials', async () => {
@@ -42,6 +46,9 @@ describe('SauceDemo - Failed Authentication', () => {
         const errorMessage = await LoginPage.getErrorMessage();
         await expect(errorMessage).toContain(user.expectedError);
         Logger.assertion(`Verified error message: "${errorMessage}"`);
+
+        await browser.saveScreenshot('./screenshots/2_Verified_error_message.png')
+        await browser.pause(2000)
     });
 
     it('should show error for empty username', async () => {
@@ -59,6 +66,9 @@ describe('SauceDemo - Failed Authentication', () => {
         const errorMessage = await LoginPage.getErrorMessage();
         await expect(errorMessage).toContain(user.expectedError);
         Logger.assertion(`Verified error message: "${errorMessage}"`);
+
+        await browser.saveScreenshot('./screenshots/3_Verified_error_message.png')
+        await browser.pause(2000)
     });
 
     it('should show error for empty password', async () => {
@@ -76,6 +86,9 @@ describe('SauceDemo - Failed Authentication', () => {
         const errorMessage = await LoginPage.getErrorMessage();
         await expect(errorMessage).toContain(user.expectedError);
         Logger.assertion(`Verified error message: "${errorMessage}"`);
+
+        await browser.saveScreenshot('./screenshots/4_Verified_error_message.png')
+        await browser.pause(2000)
     });
 
     it('should show error for both empty fields', async () => {
@@ -93,6 +106,9 @@ describe('SauceDemo - Failed Authentication', () => {
         const errorMessage = await LoginPage.getErrorMessage();
         await expect(errorMessage).toContain(user.expectedError);
         Logger.assertion(`Verified error message: "${errorMessage}"`);
+
+        await browser.saveScreenshot('./screenshots/5_Verified_error_message.png')
+        await browser.pause(2000)
     });
 
     it('should be able to close error message', async () => {
@@ -112,6 +128,9 @@ describe('SauceDemo - Failed Authentication', () => {
         // Note: The error might still exist in DOM but not be visible
         // We'll just verify the close action completed without error
         Logger.assertion('Error message close button clicked successfully');
+
+        await browser.saveScreenshot('./screenshots/6_Verified_error_message.png')
+        await browser.pause(2000)
     });
 
     afterEach(async () => {

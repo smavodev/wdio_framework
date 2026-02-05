@@ -1,6 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { Logger } from '../utils/logger';
+import { TestDataError } from '../utils/errors';
+import { User, UsersData, UserType } from '../types/test-data.types';
 
 /**
  * Test data loader utility to load data from various sources
@@ -37,8 +39,9 @@ export class TestDataLoader {
             Logger.debug(`Successfully loaded data from ${fileName}`, 'TestDataLoader');
             return data;
         } catch (error) {
-            Logger.error(`Failed to load data from ${fileName}`, 'TestDataLoader', error as Error);
-            throw new Error(`Could not load test data from ${fileName}: ${(error as Error).message}`);
+            const errorMessage = `Failed to load data from ${fileName}`;
+            Logger.error(errorMessage, 'TestDataLoader', error as Error);
+            throw new TestDataError(errorMessage, error as Error);
         }
     }
 
@@ -69,11 +72,14 @@ export class TestDataLoader {
      * @param userType - 'valid' or 'invalid'
      * @param userName - Name of the user
      */
-    static getUser(userType: 'valid' | 'invalid', userName: string): any {
-        const users = this.loadFromJson<any>('users.json');
+    static getUser(userType: UserType, userName: string): User {
+        const users = this.loadFromJson<UsersData>('users.json');
 
         if (!users[userType] || !users[userType][userName]) {
-            throw new Error(`User not found: ${userType}.${userName}`);
+            const availableUsers = Object.keys(users[userType] || {}).join(', ');
+            throw new TestDataError(
+                `User not found: ${userType}.${userName}. Available users: ${availableUsers}`
+            );
         }
 
         Logger.debug(`Retrieved user: ${userType}.${userName}`, 'TestDataLoader');
@@ -83,16 +89,16 @@ export class TestDataLoader {
     /**
      * Get all valid users
      */
-    static getValidUsers(): Record<string, any> {
-        const users = this.loadFromJson<any>('users.json');
+    static getValidUsers(): Record<string, User> {
+        const users = this.loadFromJson<UsersData>('users.json');
         return users.valid;
     }
 
     /**
      * Get all invalid users
      */
-    static getInvalidUsers(): Record<string, any> {
-        const users = this.loadFromJson<any>('users.json');
+    static getInvalidUsers(): Record<string, User> {
+        const users = this.loadFromJson<UsersData>('users.json');
         return users.invalid;
     }
 

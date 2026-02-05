@@ -2,6 +2,7 @@ import { browser } from '@wdio/globals';
 import { Config } from '../utils/config';
 import { Logger } from '../utils/logger';
 import { WaitHelper } from '../utils/wait.helper';
+import { FrameworkError, PageLoadError } from '../utils/errors';
 
 /**
  * Base page object containing all methods, selectors and functionality
@@ -13,10 +14,14 @@ export default class Page {
      * @param path path of the sub page (e.g. /path/to/page.html)
      */
     public async open(path: string = ''): Promise<void> {
-        const url = `${Config.baseUrl}/${path}`;
-        Logger.info(`Opening URL: ${url}`, 'Page');
-        await browser.url(url);
-        await this.waitForPageLoad();
+        try {
+            const url = `${Config.baseUrl}/${path}`;
+            Logger.info(`Opening URL: ${url}`, 'Page');
+            await browser.url(url);
+            await this.waitForPageLoad();
+        } catch (error) {
+            throw new PageLoadError(`${Config.baseUrl}/${path}`, error as Error);
+        }
     }
 
     /**
@@ -70,9 +75,13 @@ export default class Page {
      * Scroll to element
      * @param element - Element to scroll to
      */
-    public async scrollToElement(element: WebdriverIO.Element): Promise<void> {
-        Logger.debug('Scrolling to element', 'Page');
-        await element.scrollIntoView();
+    public async scrollToElement(element: any): Promise<void> {
+        try {
+            Logger.debug('Scrolling to element', 'Page');
+            await element.scrollIntoView();
+        } catch (error) {
+            throw new FrameworkError('Failed to scroll to element', 'Page', error as Error);
+        }
     }
 
     /**
@@ -97,10 +106,14 @@ export default class Page {
      * Wait and click element
      * @param element - Element to click
      */
-    public async clickElement(element: WebdriverIO.Element): Promise<void> {
-        await WaitHelper.waitForClickable(element);
-        Logger.action('Clicking element');
-        await element.click();
+    public async clickElement(element: any): Promise<void> {
+        try {
+            await WaitHelper.waitForClickable(element);
+            Logger.action('Clicking element');
+            await element.click();
+        } catch (error) {
+            throw new FrameworkError('Failed to click element', 'Page', error as Error);
+        }
     }
 
     /**
@@ -108,10 +121,14 @@ export default class Page {
      * @param element - Input element
      * @param value - Value to set
      */
-    public async setInputValue(element: WebdriverIO.Element, value: string): Promise<void> {
-        await WaitHelper.waitForDisplayed(element);
-        Logger.action(`Setting input value: ${value}`);
-        await element.setValue(value);
+    public async setInputValue(element: any, value: string): Promise<void> {
+        try {
+            await WaitHelper.waitForDisplayed(element);
+            Logger.action(`Setting input value: ${value}`);
+            await element.setValue(value);
+        } catch (error) {
+            throw new FrameworkError('Failed to set input value', 'Page', error as Error);
+        }
     }
 
     /**
@@ -119,29 +136,37 @@ export default class Page {
      * @param element - Input element
      * @param value - Value to set
      */
-    public async clearAndSetValue(element: WebdriverIO.Element, value: string): Promise<void> {
-        await WaitHelper.waitForDisplayed(element);
-        await element.clearValue();
-        Logger.action(`Clearing and setting value: ${value}`);
-        await element.setValue(value);
+    public async clearAndSetValue(element: any, value: string): Promise<void> {
+        try {
+            await WaitHelper.waitForDisplayed(element);
+            await element.clearValue();
+            Logger.action(`Clearing and setting value: ${value}`);
+            await element.setValue(value);
+        } catch (error) {
+            throw new FrameworkError('Failed to clear and set value', 'Page', error as Error);
+        }
     }
 
     /**
      * Get element text
      * @param element - Element to get text from
      */
-    public async getElementText(element: WebdriverIO.Element): Promise<string> {
-        await WaitHelper.waitForDisplayed(element);
-        const text = await element.getText();
-        Logger.debug(`Element text: ${text}`, 'Page');
-        return text;
+    public async getElementText(element: any): Promise<string> {
+        try {
+            await WaitHelper.waitForDisplayed(element);
+            const text = await element.getText();
+            Logger.debug(`Element text: ${text}`, 'Page');
+            return text;
+        } catch (error) {
+            throw new FrameworkError('Failed to get element text', 'Page', error as Error);
+        }
     }
 
     /**
      * Check if element is displayed
      * @param element - Element to check
      */
-    public async isElementDisplayed(element: WebdriverIO.Element): Promise<boolean> {
+    public async isElementDisplayed(element: any): Promise<boolean> {
         try {
             const isDisplayed = await element.isDisplayed();
             Logger.debug(`Element displayed: ${isDisplayed}`, 'Page');
@@ -156,7 +181,7 @@ export default class Page {
      * Wait for element and check if it exists
      * @param element - Element to check
      */
-    public async waitAndCheckExists(element: WebdriverIO.Element): Promise<boolean> {
+    public async waitAndCheckExists(element: any): Promise<boolean> {
         try {
             await WaitHelper.waitForExist(element, 5000);
             return true;
@@ -165,3 +190,4 @@ export default class Page {
         }
     }
 }
+

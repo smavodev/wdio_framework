@@ -18,7 +18,11 @@
         "allowImportingTsExtensions": true,
         "resolveJsonModule": true,
         "isolatedModules": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
         "strict": false,
+        "noImplicitAny": false,
+        "strictNullChecks": false,
         "noUnusedLocals": false,
         "noUnusedParameters": false,
         "noFallthroughCasesInSwitch": true
@@ -28,6 +32,7 @@
         "wdio.conf.ts",
         "utils",
         "test-data",
-        "POM"
+        "POM",
+        "types"
     ]
 }

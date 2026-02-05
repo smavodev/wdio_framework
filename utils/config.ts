@@ -70,4 +70,12 @@ export class Config {
     static get retryCount(): number {
         return parseInt(process.env.RETRY_COUNT || '2', 10);
     }
+
+    /**
+     * Check if running in CI environment
+     */
+    static get isCI(): boolean {
+        return process.env.CI === 'true';
+    }
 }
+

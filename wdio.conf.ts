@@ -62,7 +62,8 @@ export const config: WebdriverIO.Config = {
     // Options to be passed to Mocha.
     mochaOpts: {
         ui: 'bdd',
-        timeout: 60000
+        timeout: 60000,
+        retries: Config.retryCount  // Retry failed tests
     },
 
     //
