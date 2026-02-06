@@ -1,0 +1,61 @@
+{
+    "valid": {
+        "standard_user": {
+            "username": "standard_user",
+            "password": "secret_sauce",
+            "description": "Standard user with full access"
+        },
+        "performance_glitch_user": {
+            "username": "performance_glitch_user",
+            "password": "secret_sauce",
+            "description": "User with performance issues (slow response)"
+        },
+        "problem_user": {
+            "username": "problem_user",
+            "password": "secret_sauce",
+            "description": "User with UI/UX problems (broken images, etc.)"
+        },
+        "error_user": {
+            "username": "error_user",
+            "password": "secret_sauce",
+            "description": "User that encounters errors"
+        },
+        "visual_user": {
+            "username": "visual_user",
+            "password": "secret_sauce",
+            "description": "User for visual regression testing"
+        }
+    },
+    "invalid": {
+        "locked_out_user": {
+            "username": "locked_out_user",
+            "password": "secret_sauce",
+            "expectedError": "Epic sadface: Sorry, this user has been locked out.",
+            "description": "User account that is locked"
+        },
+        "wrong_credentials": {
+            "username": "invalid_user",
+            "password": "wrong_password",
+            "expectedError": "Epic sadface: Username and password do not match any user in this service",
+            "description": "Invalid username and password combination"
+        },
+        "empty_username": {
+            "username": "",
+            "password": "secret_sauce",
+            "expectedError": "Epic sadface: Username is required",
+            "description": "Empty username field"
+        },
+        "empty_password": {
+            "username": "standard_user",
+            "password": "",
+            "expectedError": "Epic sadface: Password is required",
+            "description": "Empty password field"
+        },
+        "both_empty": {
+            "username": "",
+            "password": "",
+            "expectedError": "Epic sadface: Username is required",
+            "description": "Both fields empty"
+        }
+    }
+}
